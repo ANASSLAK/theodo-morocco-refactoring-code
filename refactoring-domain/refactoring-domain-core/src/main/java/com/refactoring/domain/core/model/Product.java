@@ -1,6 +1,9 @@
 package com.refactoring.domain.core.model;
 
 import java.time.LocalDate;
+import java.util.Objects;
+
+import static com.refactoring.domain.core.model.FulfillmentStatus.*;
 
 public class Product {
     private Long id;
@@ -9,7 +12,7 @@ public class Product {
 
     private Integer available;
 
-    private String type;
+    private ProductType type;
 
     private String name;
 
@@ -22,7 +25,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(LocalDate seasonEndDate, LocalDate seasonStartDate, LocalDate expiryDate, String name, String type, Integer available, Integer leadTime, Long id) {
+    public Product(LocalDate seasonEndDate, LocalDate seasonStartDate, LocalDate expiryDate, String name, ProductType type, Integer available, Integer leadTime, Long id) {
         this.seasonEndDate = seasonEndDate;
         this.seasonStartDate = seasonStartDate;
         this.expiryDate = expiryDate;
@@ -57,11 +60,11 @@ public class Product {
         this.available = available;
     }
 
-    public String getType() {
+    public ProductType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(ProductType type) {
         this.type = type;
     }
 
@@ -95,5 +98,35 @@ public class Product {
 
     public void setSeasonEndDate(LocalDate seasonEndDate) {
         this.seasonEndDate = seasonEndDate;
+    }
+
+
+
+
+    //Business Logic :
+
+    public Allocation allocateOn(LocalDate today) {
+        return switch (type) {
+            case NORMAL -> allocateFromStock();
+            case SEASONAL -> allocateSeasonal(today);
+            case EXPIRABLE -> today.isAfter(Objects.requireNonNull(expiryDate, "Expiry date is required"))
+                    ? new Allocation(0, EXPIRED)
+                    : allocateFromStock();
+        };
+    }
+
+    private Allocation allocateFromStock() {
+        return available > 0 ? new Allocation(available - 1, FULFILLED) : new Allocation(0, DELAYED);
+    }
+
+    private Allocation allocateSeasonal(LocalDate today) {
+        var season = new Season(seasonStartDate, seasonEndDate);
+        if (!season.contains(today)) {
+            return new Allocation(available, UNAVAILABLE);
+        }
+        if (available == 0 && !season.contains(today.plusDays(leadTime))) {
+            return new Allocation(0, UNAVAILABLE);
+        }
+        return allocateFromStock();
     }
 }

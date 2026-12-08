@@ -8,11 +8,17 @@ public class Order {
 
     private Set<Product> items;
 
+    private boolean processed;
+
     public Order() {
     }
-    public Order(Long id, Set<Product> items) {
 
+    public Order(Long id, boolean processed, Set<Product> items) {
+        this.id = id;
+        this.processed = processed;
+        this.items = items;
     }
+
     public Long getId() {
         return id;
     }
@@ -27,5 +33,17 @@ public class Order {
 
     public void setItems(Set<Product> items) {
         this.items = items;
+    }
+
+    public boolean isProcessed() {
+        return processed;
+    }
+
+    public void setProcessed(boolean processed) {
+        this.processed = processed;
+    }
+
+    public Iterable<? extends Long> getIds() {
+        return items.stream().map(it -> it.getId()).sorted().toList();
     }
 }

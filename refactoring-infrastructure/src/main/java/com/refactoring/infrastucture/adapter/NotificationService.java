@@ -1,6 +1,6 @@
 package com.refactoring.infrastucture.adapter;
 
-import com.refactoring.service.domain.output.NotificationOutputService;
+import com.refactoring.service.domain.output.notification.NotificationOutputService;
 
 import java.time.LocalDate;
 
