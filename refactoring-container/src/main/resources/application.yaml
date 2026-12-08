@@ -1,0 +1,4 @@
+server:
+  port: 8080
+microservice:
+  name: refactoring-code-ms
