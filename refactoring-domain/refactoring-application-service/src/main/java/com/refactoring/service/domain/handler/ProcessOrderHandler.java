@@ -26,8 +26,6 @@ public class ProcessOrderHandler {
     @Autowired
     private NotificationOutputService notificationService;
 
-    @Autowired
-    private Clock clock;
 
 
     @Transactional
@@ -37,7 +35,7 @@ public class ProcessOrderHandler {
             return order;
         }
 
-        var today = LocalDate.now(clock);
+        var today = LocalDate.now();
         for (Long productId : order.getIds()) {
             allocate(productRepository.findForAllocation(productId), today);
         }
