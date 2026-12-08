@@ -2,7 +2,7 @@ package com.refactoring.application.rest;
 
 
 import com.refactoring.application.dtos.ProcessOrderResponse;
-import com.refactoring.service.domain.input.ProductApplicationService;
+import com.refactoring.service.domain.input.OrderApplicationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,12 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class OrderController {
 
     @Autowired
-    private ProductApplicationService productApplicationService;
+    private OrderApplicationService orderApplicationService;
 
 
     @PostMapping("/{orderId}/processOrder")
     public ProcessOrderResponse processOrder(@PathVariable Long orderId) {
-        return new ProcessOrderResponse(productApplicationService.processOrder(orderId).getId());
+        return new ProcessOrderResponse(orderApplicationService.processOrder(orderId).getId());
     }
 
 

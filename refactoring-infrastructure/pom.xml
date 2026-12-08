@@ -13,4 +13,12 @@
 
 
 
+    <dependencies>
+
+        <dependency>
+            <groupId>com.refactoring</groupId>
+            <artifactId>refactoring-application-service</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>
