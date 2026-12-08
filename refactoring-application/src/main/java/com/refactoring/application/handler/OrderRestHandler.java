@@ -8,8 +8,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 class OrderRestHandler {
+
     @ExceptionHandler(OrderNotFound.class)
     ProblemDetail orderNotFound(OrderNotFound exception) {
+
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+
     }
+
 }
