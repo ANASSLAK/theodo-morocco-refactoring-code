@@ -13,4 +13,11 @@
 
 
 
+    <dependencies>
+        <dependency>
+            <groupId>com.refactoring</groupId>
+            <artifactId>refactoring-domain-core</artifactId>
+        </dependency>
+    </dependencies>
+
 </project>
