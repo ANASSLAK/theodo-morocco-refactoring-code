@@ -25,15 +25,15 @@ public class Product {
     public Product() {
     }
 
-    public Product(LocalDate seasonEndDate, LocalDate seasonStartDate, LocalDate expiryDate, String name, ProductType type, Integer available, Integer leadTime, Long id) {
-        this.seasonEndDate = seasonEndDate;
-        this.seasonStartDate = seasonStartDate;
-        this.expiryDate = expiryDate;
-        this.name = name;
-        this.type = type;
-        this.available = available;
-        this.leadTime = leadTime;
+    public Product(Long id, Integer leadTime, Integer available, ProductType type, String name, LocalDate expiryDate, LocalDate seasonStartDate, LocalDate seasonEndDate) {
         this.id = id;
+        this.leadTime = leadTime;
+        this.available = available;
+        this.type = type;
+        this.name = name;
+        this.expiryDate = expiryDate;
+        this.seasonStartDate = seasonStartDate;
+        this.seasonEndDate = seasonEndDate;
     }
 
     public Long getId() {

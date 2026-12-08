@@ -6,6 +6,7 @@ import com.refactoring.service.domain.exception.OrderNotFound;
 import com.refactoring.service.domain.output.notification.NotificationOutputService;
 import com.refactoring.service.domain.output.repository.OrderRepository;
 import com.refactoring.service.domain.output.repository.ProductRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -38,9 +39,9 @@ public class ProcessOrderHandler {
 
         var today = LocalDate.now(clock);
         for (Long productId : order.getIds()) {
-            allocate(products.findForAllocation(productId), today);
+            allocate(productRepository.findForAllocation(productId), today);
         }
-        orders.markProcessed(id);
+        orderRepository.markProcessed(id);
         return order;
     }
 

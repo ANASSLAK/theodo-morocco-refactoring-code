@@ -2,3 +2,16 @@ server:
   port: 8080
 microservice:
   name: refactoring-code-ms
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/orders}
+    username: ${DB_USER:anass}
+    password: ${DB_PASSWORD:laktaibi}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: always

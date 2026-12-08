@@ -10,7 +10,16 @@
     </parent>
 
     <artifactId>refactoring-data-access</artifactId>
-
+    <dependencies>
+        <dependency>
+            <groupId>com.refactoring</groupId>
+            <artifactId>refactoring-domain-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.refactoring</groupId>
+            <artifactId>refactoring-application-service</artifactId>
+        </dependency>
+    </dependencies>
 
 
 </project>
