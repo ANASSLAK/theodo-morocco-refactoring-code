@@ -70,7 +70,7 @@
 			</dependency>
 			<dependency>
 				<groupId>com.refactoring</groupId>
-				<artifactId>refactoring-infrastucture</artifactId>
+				<artifactId>refactoring-infrastructure</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
