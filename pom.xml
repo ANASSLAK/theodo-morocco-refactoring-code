@@ -18,6 +18,7 @@
 		<module>refactoring-container</module>
 		<module>refactoring-domain</module>
 		<module>refactoring-infrastructure</module>
+		<module>refactoring-data-access</module>
 	</modules>
 
 	<properties>
@@ -71,6 +72,11 @@
 			<dependency>
 				<groupId>com.refactoring</groupId>
 				<artifactId>refactoring-infrastructure</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.refactoring</groupId>
+				<artifactId>refactoring-data-access</artifactId>
 				<version>${project.version}</version>
 			</dependency>
 
